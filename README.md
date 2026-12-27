@@ -72,7 +72,7 @@ Null has been tested on official firmware 1.5.1 and a modified Momentum build. S
 
 Use a strong passphrase of 12 to 64 characters. Letters, numbers, spaces and underscores are supported. Several randomly chosen words work well.
 
-**The wait of around two minutes is per unlock, not per file.** Creating or unlocking your private key takes around two minutes on the Flipper. We keep 600,000 password derivation iterations to make offline password guessing more expensive, despite the Flipper's limited processing power.
+**The wait of around two minutes is per session, not per file.** Creating or unlocking your private key takes around two minutes on the Flipper. We keep 600,000 password derivation iterations to make offline password guessing more expensive, despite the Flipper's limited processing power.
 
 - Once unlocked, you can decrypt as many files as you like without entering your passphrase or waiting another two minutes
 - Exiting Null or leaving it inactive for five minutes wipes the private key from RAM. The next decryption requires another unlock, which takes around two minutes
