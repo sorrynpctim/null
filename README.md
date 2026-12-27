@@ -113,7 +113,7 @@ The Flipper stores its working keys in `SD Card/apps_data/null/`. Do not delete 
 
 ### Using the web app
 
-[Open the web app](INSERT_WEB_APP_URL)
+[Open the web app](https://sorrynpct.im/null/)
 
 1. Open the web app in a current Chrome or Edge browser, or download the HTML file to use it offline
 2. Select **Import recovery file**, then choose your exported `null.key`
