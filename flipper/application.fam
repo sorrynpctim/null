@@ -1,0 +1,29 @@
+App(
+    appid="null",
+    name="Null",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="null_app",
+    requires=["gui", "dialogs"],
+    stack_size=8 * 1024,
+    fap_category="Tools",
+    fap_version=(0, 5),
+    sources=["flipper_crypto.c", "null_app.c", "null_core.c", "null_fast.c", "null_session.c", "null_stream.c", "sha_unrolled.c", "vault_io.c"],
+    fap_private_libs=[
+        Lib(
+            name="bearssl",
+            fap_include_paths=["inc", "src"],
+            sources=[
+                "src/ec/ec_c25519_m31.c",
+                "src/hash/sha2small.c",
+                "src/mac/hmac.c",
+                "src/symcipher/aes_ct.c",
+                "src/symcipher/aes_ct_enc.c",
+                "src/symcipher/aes_ct_ctr.c",
+                "src/hash/ghash_ctmul32.c",
+                "src/aead/gcm.c",
+                "src/codec/*.c",
+            ],
+            cflags=["-Wno-error","-O3"],
+        ),
+    ],
+)

@@ -1,0 +1,7 @@
+dist/
+.vscode/
+.venv/
+__pycache__/
+*.o
+*.elf
+*.fap
