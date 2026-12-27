@@ -46,7 +46,7 @@ ufbt
 
 If the extracted folder has a different name or location, adjust the first command.
 
-On Windows, open PowerShell and run the equivalent commands (this build path has not been tested):
+On Windows, open PowerShell and run the equivalent commands (not tested):
 
 ```powershell
 cd "$HOME\Downloads\null-main\flipper"
@@ -72,7 +72,7 @@ Null has been tested on official firmware 1.5.1 and a modified Momentum build. S
 
 Use a strong passphrase of 12–64 characters. Letters, numbers, spaces and underscores are supported. Several randomly chosen words work well.
 
-**Creating or unlocking your private key takes around two minutes on the Flipper.** The delay is intentional given the Flipper's limited processing power. We keep 600,000 password-derivation iterations to make offline password guessing more expensive. You only need to unlock once per session, unless the app locks after inactivity.
+**Creating or unlocking your private key takes around two minutes on the Flipper.** The delay is intentional given the Flipper's limited processing power. We keep 600,000 password derivation iterations to make offline password guessing more expensive. You only need to unlock once per session, unless the app locks after inactivity.
 
 ### Encrypt and decrypt
 
@@ -124,11 +124,11 @@ You can also create keys and encrypt files on the web, then use the correspondin
 
 Unlike the Flipper, the web app leaves source files untouched and currently gives encrypted downloads random filenames. The original filename is still restored when you decrypt them.
 
-You can change your passphrase in the web app without re-encrypting your files. This protects the same private key with a new passphrase. Keep the new recovery file and remember that older copies still work with their original passphrases. The Flipper's stored recovery file is not updated automatically.
+You can change your passphrase in the web app without re encrypting your files. This protects the same private key with a new passphrase. Keep the new recovery file and remember that older copies still work with their original passphrases. The Flipper's stored recovery file is not updated automatically.
 
 ## How it works
 
-Null uses public-key encryption. A randomly generated public and private key form your identity:
+Null uses public key encryption. A randomly generated public and private key form your identity:
 
 - The public key encrypts files without needing a passphrase
 - The private key decrypts files and is stored encrypted under your passphrase
