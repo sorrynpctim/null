@@ -70,15 +70,19 @@ Null has been tested on official firmware 1.5.1 and a modified Momentum build. S
 5. Select **Create passphrase** or **Import recovery key** if you already have one
 6. Back up your recovery file before encrypting anything important
 
-Use a strong passphrase of 12–64 characters. Letters, numbers, spaces and underscores are supported. Several randomly chosen words work well.
+Use a strong passphrase of 12 to 64 characters. Letters, numbers, spaces and underscores are supported. Several randomly chosen words work well.
 
-**Creating or unlocking your private key takes around two minutes on the Flipper.** The delay is intentional given the Flipper's limited processing power. We keep 600,000 password derivation iterations to make offline password guessing more expensive. You only need to unlock once per session, unless the app locks after inactivity.
+**The wait of around two minutes is per unlock, not per file.** Creating or unlocking your private key takes around two minutes on the Flipper. We keep 600,000 password derivation iterations to make offline password guessing more expensive, despite the Flipper's limited processing power.
+
+- Once unlocked, you can decrypt as many files as you like without entering your passphrase or waiting another two minutes
+- Exiting Null or leaving it inactive for five minutes wipes the private key from RAM. The next decryption requires another unlock, which takes around two minutes
+- Encryption is fast and does not require unlocking the private key at all
 
 ### Encrypt and decrypt
 
-- **Encrypt file** — select a file and confirm. No passphrase is required
-- **Decrypt file** — select a `.null` file and enter your passphrase if the key is locked
-- **Keys** — export your keys or view your public key fingerprint
+- **Encrypt file:** select a file and confirm. No passphrase is required
+- **Decrypt file:** select a `.null` file and enter your passphrase if the key is locked
+- **Keys:** export your keys or view your public key fingerprint
 
 For example:
 
@@ -138,9 +142,9 @@ Each encryption uses fresh temporary key material to derive a new encryption key
 | Cryptography | Purpose |
 | --- | --- |
 | X25519 | Establish a shared secret |
-| HKDF-SHA-256 | Derive a new file-encryption key and nonce |
+| HKDF-SHA-256 | Derive a new file encryption key and nonce |
 | AES-256-GCM | Encrypt and authenticate file contents and protect the private key |
-| PBKDF2-HMAC-SHA-256 | Derive the private-key protection key using 600,000 iterations and a random salt |
+| PBKDF2-HMAC-SHA-256 | Derive the key that protects your private key using 600,000 iterations and a random salt |
 
 File encryption follows [HPKE (RFC 9180)](https://www.rfc-editor.org/rfc/rfc9180.html) base mode. The Flipper uses BearSSL and its native cryptographic APIs; the web app uses Web Crypto.
 
@@ -150,7 +154,7 @@ To avoid repeating the slow passphrase calculation, the Flipper temporarily keep
 
 Null is designed to protect selected files from someone browsing or copying the contents of your SD card. It uses established cryptographic algorithms, verifies files before replacing them and has been tested for interoperability between the Flipper and web app.
 
-It is not full-disk encryption, a replacement for the Flipper PIN, or a hardware-backed secure vault.
+It does not encrypt the entire SD card, replace the Flipper PIN or provide a secure vault backed by hardware.
 
 - **Deletion is not guaranteed secure erasure.** Previously deleted plaintext are potentially recoverable, including from SD card flash storage
 - **Decrypted files are plaintext again.** Exiting Null clears the cached key, but does not automatically re encrypt restored files
