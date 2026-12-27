@@ -152,12 +152,10 @@ Null is designed to protect selected files from someone browsing or copying the 
 
 It is not full-disk encryption, a replacement for the Flipper PIN, or a hardware-backed secure vault.
 
-- **Deletion is not secure erasure.** Previously deleted plaintext may be recoverable, including from SD card flash storage
-- **Decrypted files are plaintext again.** Exiting Null clears the cached key, but does not automatically re-encrypt restored files
+- **Deletion is not guaranteed secure erasure.** Previously deleted plaintext are potentially recoverable, including from SD card flash storage
+- **Decrypted files are plaintext again.** Exiting Null clears the cached key, but does not automatically re encrypt restored files
 - External filenames, approximate file sizes and recipient fingerprints remain visible
 - A stolen recovery file can be attacked offline. Use a strong, unique passphrase
 - Anyone with the public key can create an encrypted file for that identity. Null does not authenticate the sender
 - A compromised device, browser or private key can expose your data
 - Power loss or storage failure may leave incomplete or duplicate files. Keep independent backups
-
-The source code is available for review. Null uses established cryptographic standards and has been tested across both applications, but has not yet been independently audited. As with any encryption tool, keep a separate backup of important files and your recovery key.
