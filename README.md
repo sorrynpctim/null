@@ -76,7 +76,7 @@ Use a strong passphrase of 12 to 64 characters. Letters, numbers, spaces and und
 
 - Once unlocked, you can decrypt as many files as you like without entering your passphrase or waiting another two minutes
 - Exiting Null or leaving it inactive for five minutes wipes the private key from RAM. The next decryption requires another unlock, which takes around two minutes
-- Encryption is fast and does not require unlocking the private key at all
+- Encryption is almost instant as it doesn't require unlocking the private key
 
 ### Encrypt and decrypt
 
